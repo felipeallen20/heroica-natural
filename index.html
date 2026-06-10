@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartagena Eco · Turismo Responsable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --deep: #0D2B2B;
+    --forest: #1A4A3A;
+    --leaf: #2D6A4F;
+    --teal: #4ECDC4;
+    --sand: #C9A84C;
+    --coral: #FF6B35;
+    --cream: #F0F7F0;
+    --white: #FAFFF9;
+    --text: #1C2B22;
+    --muted: #5A7A66;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── LANG SWITCHER ── */
+  .lang-bar {
+    position: fixed;
+    top: 1.2rem;
+    right: 1.5rem;
+    z-index: 100;
+    display: flex;
+    gap: .4rem;
+    background: rgba(13,43,43,.7);
+    backdrop-filter: blur(8px);
+    border-radius: 2rem;
+    padding: .3rem .6rem;
+  }
+  .lang-bar button {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,.55);
+    font-family: 'Inter', sans-serif;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: .25rem .55rem;
+    border-radius: 1rem;
+    transition: all .2s;
+  }
+  .lang-bar button.active {
+    background: var(--teal);
+    color: var(--deep);
+  }
+  .lang-bar button:hover:not(.active) { color: #fff; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100svh;
+    background: var(--deep);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 1.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 120%, rgba(78,205,196,.18) 0%, transparent 65%),
+      radial-gradient(ellipse 60% 40% at 80% 20%, rgba(45,106,79,.25) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 10% 70%, rgba(201,168,76,.12) 0%, transparent 55%);
+    animation: breathe 8s ease-in-out infinite alternate;
+  }
+  @keyframes breathe {
+    from { opacity: .7; }
+    to   { opacity: 1; }
+  }
+
+  .hero-leaf {
+    position: absolute;
+    font-size: 18rem;
+    opacity: .04;
+    user-select: none;
+    pointer-events: none;
+  }
+  .hero-leaf.l1 { top: -4rem; left: -4rem; transform: rotate(-15deg); }
+  .hero-leaf.l2 { bottom: -6rem; right: -3rem; transform: rotate(20deg); }
+
+  .hero-badge {
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1.4rem;
+    position: relative;
+  }
+  .hero-badge::before, .hero-badge::after {
+    content: '——';
+    opacity: .4;
+    margin: 0 .6rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    position: relative;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .hero-sub {
+    font-size: clamp(.95rem, 2vw, 1.15rem);
+    color: rgba(255,255,255,.65);
+    max-width: 56ch;
+    margin: 1.8rem auto 2.8rem;
+    line-height: 1.7;
+    font-weight: 300;
+    position: relative;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    background: var(--teal);
+    color: var(--deep);
+    font-weight: 600;
+    font-size: .9rem;
+    letter-spacing: .04em;
+    padding: .9rem 2rem;
+    border-radius: 3rem;
+    text-decoration: none;
+    position: relative;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 24px rgba(78,205,196,.35);
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(78,205,196,.45); }
+  .hero-cta svg { width: 1rem; height: 1rem; }
+
+  /* ── WAVE DIVIDER ── */
+  .wave { display: block; width: 100%; line-height: 0; }
+  .wave-down { margin-bottom: -2px; }
+  .wave-up   { margin-top: -2px; }
+
+  /* ── INTRO SECTION ── */
+  .intro {
+    background: var(--cream);
+    padding: 5rem 1.5rem;
+    text-align: center;
+  }
+  .intro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 900px;
+    margin: 3rem auto 0;
+  }
+  .intro-stat {
+    padding: 1.8rem 1rem;
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 2px 16px rgba(13,43,43,.07);
+  }
+  .intro-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--leaf);
+    font-weight: 700;
+  }
+  .intro-stat p { font-size: .85rem; color: var(--muted); margin-top: .3rem; line-height: 1.5; }
+
+  /* ── SECTION HEADER ── */
+  .section-head {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+  .section-head .eyebrow {
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--sand);
+    display: block;
+    margin-bottom: .7rem;
+  }
+  .section-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--deep);
+    line-height: 1.2;
+  }
+  .section-head p {
+    color: var(--muted);
+    max-width: 52ch;
+    margin: 1rem auto 0;
+    line-height: 1.7;
+  }
+
+  /* ── PLACES ── */
+  .places {
+    background: var(--white);
+    padding: 5rem 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .place-card {
+    background: #fff;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 32px rgba(13,43,43,.08);
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+    border: 1px solid rgba(13,43,43,.06);
+    transition: box-shadow .3s;
+  }
+  .place-card:hover { box-shadow: 0 8px 48px rgba(13,43,43,.13); }
+
+  .place-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 0;
+    cursor: pointer;
+    padding: 2rem 2rem 1.8rem;
+    user-select: none;
+  }
+
+  .place-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: .85rem;
+    background: var(--deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    margin-right: 1.4rem;
+  }
+
+  .place-meta { flex: 1; }
+  .place-meta .tag {
+    font-size: .65rem;
+    font-weight: 600;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: rgba(78,205,196,.1);
+    padding: .2rem .6rem;
+    border-radius: 1rem;
+    display: inline-block;
+    margin-bottom: .5rem;
+  }
+  .place-meta h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--deep);
+    line-height: 1.2;
+  }
+  .place-meta .subtitle {
+    font-size: .82rem;
+    color: var(--muted);
+    margin-top: .3rem;
+    font-style: italic;
+  }
+
+  .place-toggle {
+    margin-left: auto;
+    padding-left: 1rem;
+    align-self: center;
+  }
+  .toggle-btn {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--cream);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .3s, background .2s;
+    font-size: 1rem;
+    color: var(--leaf);
+  }
+  .toggle-btn.open { transform: rotate(180deg); background: var(--teal); color: var(--deep); }
+
+  .place-desc {
+    padding: 0 2rem 1.5rem;
+    font-size: .9rem;
+    color: var(--text);
+    line-height: 1.7;
+    border-bottom: 1px solid var(--cream);
+  }
+
+  .place-body {
+    display: none;
+    padding: 1.8rem 2rem 2rem;
+    animation: slideIn .3s ease;
+  }
+  .place-body.open { display: block; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .itinerary-title {
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--sand);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+  .itinerary-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--cream);
+  }
+
+  .steps { list-style: none; }
+  .steps li {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: .8rem;
+    margin-bottom: 1.1rem;
+    font-size: .88rem;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .step-dot {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: rgba(78,205,196,.12);
+    border: 2px solid var(--teal);
+    color: var(--leaf);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: .1rem;
+  }
+  .step-content strong {
+    display: block;
+    font-weight: 600;
+    color: var(--deep);
+    margin-bottom: .15rem;
+  }
+
+  .eco-tip {
+    background: linear-gradient(135deg, rgba(78,205,196,.08), rgba(45,106,79,.08));
+    border-left: 3px solid var(--teal);
+    border-radius: 0 .75rem .75rem 0;
+    padding: .9rem 1.1rem;
+    margin-top: 1.5rem;
+    font-size: .83rem;
+    color: var(--forest);
+    line-height: 1.6;
+  }
+  .eco-tip strong { color: var(--teal); font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: .3rem; }
+
+  .place-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .8rem;
+    font-weight: 500;
+    color: var(--coral);
+    text-decoration: none;
+    margin-top: 1.2rem;
+    transition: gap .2s;
+  }
+  .place-link:hover { gap: .7rem; }
+
+  /* ── FOOTER WAVE ── */
+  .footer-section {
+    background: var(--deep);
+    padding: 4rem 1.5rem 3rem;
+    text-align: center;
+  }
+  .footer-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #fff;
+    margin-bottom: .8rem;
+  }
+  .footer-section p {
+    color: rgba(255,255,255,.5);
+    font-size: .85rem;
+    max-width: 44ch;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+  .footer-teal { color: var(--teal); }
+
+  /* ── LANGUAGE VISIBILITY ── */
+  [data-lang] { display: none; }
+  [data-lang].visible { display: block; }
+  [data-lang-inline] { display: none; }
+  [data-lang-inline].visible { display: inline; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .place-header { padding: 1.4rem; }
+    .place-desc { padding: 0 1.4rem 1.2rem; }
+    .place-body { padding: 1.4rem; }
+    .places { padding: 3rem 1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+  .infografia {
+    background: var(--cream);
+    padding: 5rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .info-line {
+    position: absolute;
+    left: 50%;
+    top: 14rem;
+    bottom: 8rem;
+    width: 3px;
+    background: repeating-linear-gradient(to bottom, var(--leaf) 0 10px, transparent 10px 20px);
+    transform: translateX(-50%);
+    z-index: 0;
+  }
+  .info-grid {
+    position: relative;
+    z-index: 1;
+    max-width: 950px;
+    margin: 4rem auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+  }
+  .info-step {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 2rem;
+  }
+  .info-step:nth-child(even) .info-photo { order: 3; }
+  .info-step:nth-child(even) .info-text  { order: 1; text-align: right; }
+  .info-step:nth-child(even) .info-num   { order: 2; }
+  .info-step:nth-child(odd)  .info-text  { order: 3; }
+  .info-step:nth-child(odd)  .info-photo { order: 1; }
+
+  .info-photo img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 1.2rem;
+    box-shadow: 0 8px 32px rgba(13,43,43,.15);
+    border: 4px solid #fff;
+  }
+  .info-num {
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 50%;
+    background: var(--coral);
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(255,107,53,.4);
+  }
+  .info-text h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--deep);
+    font-size: 1.05rem;
+    line-height: 1.3;
+    margin-bottom: .5rem;
+  }
+  .info-text p {
+    font-size: .82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .info-finish {
+    text-align: center;
+    margin-top: 1rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--leaf);
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 760px) {
+    .info-line { left: 1.6rem; }
+    .info-step,
+    .info-step:nth-child(even) {
+      grid-template-columns: auto 1fr;
+      grid-template-areas: "num text" "photo photo";
+    }
+    .info-step .info-num   { grid-area: num; }
+    .info-step .info-text  { grid-area: text; text-align: left !important; }
+    .info-step .info-photo { grid-area: photo; order: 0 !important; margin-top: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANG SWITCHER -->
+<div class="lang-bar" role="navigation" aria-label="Selector de idioma">
+  <button class="active" onclick="setLang('es')">ES</button>
+  <button onclick="setLang('en')">EN</button>
+  <button onclick="setLang('fr')">FR</button>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <span class="hero-leaf l1">🌿</span>
+  <span class="hero-leaf l2">🌿</span>
+
+  <p class="hero-badge">
+    <span data-lang="es" class="visible">Turismo Responsable</span>
+    <span data-lang-inline="en">Responsible Tourism</span>
+    <span data-lang-inline="fr">Tourisme Responsable</span>
+  </p>
+
+  <h1>
+    <span data-lang="es" class="visible"><em>La Heroica</em> Natural<br><span style="font-size:.45em;font-style:italic;font-family:'Inter',sans-serif;font-weight:300;display:block;margin-top:.6rem;">Tu guía de turismo consciente</span></span>
+    <span data-lang="en"><em>La Heroica</em> Natural<br><span style="font-size:.45em;font-style:italic;font-family:'Inter',sans-serif;font-weight:300;display:block;margin-top:.6rem;">Your conscious tourism guide</span></span>
+    <span data-lang="fr"><em>La Heroica</em> Natural<br><span style="font-size:.45em;font-style:italic;font-family:'Inter',sans-serif;font-weight:300;display:block;margin-top:.6rem;">Votre guide de tourisme conscient</span></span>
+  </h1>
+
+  <p class="hero-sub">
+    <span data-lang="es" class="visible">Más allá de sus murallas históricas, Cartagena guarda ecosistemas únicos. Cada gesto cuenta para preservarlos.</span>
+    <span data-lang="en">Beyond its historic walls, Cartagena holds unique ecosystems. Every small action helps preserve them.</span>
+    <span data-lang="fr">Au-delà de ses remparts historiques, Cartagena abrite des écosystèmes uniques. Chaque geste compte pour les préserver.</span>
+  </p>
+
+  <a href="#lugares" class="hero-cta">
+    <span data-lang="es" class="visible">Explorar destinos</span>
+    <span data-lang-inline="en">Explore destinations</span>
+    <span data-lang-inline="fr">Explorer les destinations</span>
+    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l7 7-7 7M1 8h14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+  </a>
+</section>
+
+<!-- WAVE -->
+<svg class="wave wave-down" viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#F0F7F0"/>
+</svg>
+
+<!-- ══ INTRO STATS ══ -->
+<section class="intro">
+  <div class="section-head">
+    <span class="eyebrow">
+      <span data-lang="es" class="visible">Biodiversidad del Caribe</span>
+      <span data-lang-inline="en">Caribbean Biodiversity</span>
+      <span data-lang-inline="fr">Biodiversité des Caraïbes</span>
+    </span>
+    <h2>
+      <span data-lang="es" class="visible">Un paraíso que merece ser cuidado</span>
+      <span data-lang="en">A paradise worth protecting</span>
+      <span data-lang="fr">Un paradis qui mérite d'être protégé</span>
+    </h2>
+    <p>
+      <span data-lang="es" class="visible">Manglares, arrecifes de coral, bosques secos tropicales y lagunas costeras conviven en un territorio de extraordinaria riqueza natural.</span>
+      <span data-lang="en">Mangroves, coral reefs, tropical dry forests, and coastal lagoons coexist in a territory of extraordinary natural wealth.</span>
+      <span data-lang="fr">Mangroves, récifs coralliens, forêts sèches tropicales et lagunes côtières coexistent dans un territoire d'une richesse naturelle extraordinaire.</span>
+    </p>
+  </div>
+  <div class="intro-grid">
+    <div class="intro-stat">
+      <div class="num">300+</div>
+      <p>
+        <span data-lang="es" class="visible">especies de plantas en el Jardín Botánico</span>
+        <span data-lang="en">plant species in the Botanical Garden</span>
+        <span data-lang="fr">espèces de plantes au Jardin Botanique</span>
+      </p>
+    </div>
+    <div class="intro-stat">
+      <div class="num">5</div>
+      <p>
+        <span data-lang="es" class="visible">destinos ecológicos imperdibles</span>
+        <span data-lang="en">essential ecological destinations</span>
+        <span data-lang="fr">destinations écologiques incontournables</span>
+      </p>
+    </div>
+    <div class="intro-stat">
+      <div class="num">4</div>
+      <p>
+        <span data-lang="es" class="visible">tipos de manglar en La Boquilla</span>
+        <span data-lang="en">mangrove types in La Boquilla</span>
+        <span data-lang="fr">types de palétuviers à La Boquilla</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<svg class="wave wave-up" viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <path d="M0,40 C360,0 1080,80 1440,40 L1440,0 L0,0 Z" fill="#F0F7F0"/>
+</svg>
+
+<!-- ══ PLACES ══ -->
+<section class="places" id="lugares">
+  <div class="section-head">
+    <span class="eyebrow">
+      <span data-lang="es" class="visible">Guía Ecológica</span>
+      <span data-lang-inline="en">Ecological Guide</span>
+      <span data-lang-inline="fr">Guide Écologique</span>
+    </span>
+    <h2>
+      <span data-lang="es" class="visible">Lugares para visitar</span>
+      <span data-lang="en">Places to visit</span>
+      <span data-lang="fr">Lieux à visiter</span>
+    </h2>
+    <p>
+      <span data-lang="es" class="visible">Expande cada tarjeta para ver el itinerario detallado y las recomendaciones ecológicas.</span>
+      <span data-lang="en">Expand each card to see the detailed itinerary and ecological recommendations.</span>
+      <span data-lang="fr">Développez chaque carte pour voir l'itinéraire détaillé et les recommandations écologiques.</span>
+    </p>
+  </div>
+
+  <!-- CARD 1 -->
+  <div class="place-card">
+    <div class="place-header" onclick="toggleCard(this)">
+      <div class="place-icon">🌊</div>
+      <div class="place-meta">
+        <span class="tag">
+          <span data-lang="es" class="visible">Comunidad · Manglar</span>
+          <span data-lang-inline="en">Community · Mangrove</span>
+          <span data-lang-inline="fr">Communauté · Mangrove</span>
+        </span>
+        <h3>
+          <span data-lang="es" class="visible">La Boquilla & Ciénaga de la Virgen</span>
+          <span data-lang="en">La Boquilla & Ciénaga de la Virgen</span>
+          <span data-lang="fr">La Boquilla & Ciénaga de la Virgen</span>
+        </h3>
+        <span class="subtitle">
+          <span data-lang="es" class="visible">Conexión comunitaria</span>
+          <span data-lang-inline="en">Community connection</span>
+          <span data-lang-inline="fr">Connexion communautaire</span>
+        </span>
+      </div>
+      <div class="place-toggle"><button class="toggle-btn" aria-label="Expandir">▾</button></div>
+    </div>
+    <div class="place-desc">
+      <span data-lang="es" class="visible">Adéntrate en un ecosistema de manglar a través de recorridos en canoa guiados por comunidades locales. Observarás túneles naturales formados por raíces, garzas, pelícanos y una gran diversidad de especies.</span>
+      <span data-lang="en">Immerse yourself in a mangrove ecosystem through canoe tours guided by local communities. You'll observe natural tunnels formed by roots, herons, pelicans, and a great diversity of species.</span>
+      <span data-lang="fr">Plongez dans un écosystème de mangrove à travers des excursions en pirogue guidées par des communautés locales. Vous observerez des tunnels naturels formés par les racines, des hérons, des pélicans et une grande diversité d'espèces.</span>
+    </div>
+    <div class="place-body">
+      <p class="itinerary-title">
+        <span data-lang="es" class="visible">Itinerario paso a paso</span>
+        <span data-lang-inline="en">Step-by-step itinerary</span>
+        <span data-lang-inline="fr">Itinéraire étape par étape</span>
+      </p>
+      <ol class="steps">
+        <li>
+          <div class="step-dot">1</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Llegada al pueblo de pescadores</span><span data-lang-inline="en">Arrival at the fishing village</span><span data-lang-inline="fr">Arrivée au village de pêcheurs</span></strong>
+            <span data-lang="es" class="visible">Recibimiento por guías locales para una charla introductoria sobre la cultura afro-cartagenera.</span>
+            <span data-lang="en">Welcome by local guides for an introductory talk on Afro-Cartageneran culture.</span>
+            <span data-lang="fr">Accueil par des guides locaux pour une introduction à la culture afro-carthaginoise.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-dot">2</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Embarque en canoa tradicional</span><span data-lang-inline="en">Traditional canoe boarding</span><span data-lang-inline="fr">Embarquement en pirogue traditionnelle</span></strong>
+            <span data-lang="es" class="visible">Navegación silenciosa sin motor impulsada por palancas para minimizar el impacto acústico.</span>
+            <span data-lang="en">Silent navigation powered by wooden poles to minimise acoustic impact.</span>
+            <span data-lang="fr">Navigation silencieuse sans moteur pour minimiser l'impact acoustique.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-dot">3</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Cruce de los túneles de manglar</span><span data-lang-inline="en">Mangrove tunnel crossing</span><span data-lang-inline="fr">Traversée des tunnels de mangrove</span></strong>
+            <span data-lang="es" class="visible">Recorrido por el Túnel del Amor y el Túnel del Chulengo, con parada para identificar los 4 tipos de manglar.</span>
+            <span data-lang="en">Tour through the Tunnel of Love and Chulengo Tunnel. Stop to identify the 4 types of mangroves.</span>
+            <span data-lang="fr">Parcours à travers le Tunnel de l'Amour et le Tunnel de Chulengo. Arrêt pour identifier les 4 types de palétuviers.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-dot">4</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Taller de pesca artesanal</span><span data-lang-inline="en">Artisanal fishing workshop</span><span data-lang-inline="fr">Atelier de pêche artisanale</span></strong>
+            <span data-lang="es" class="visible">Aprende el lanzamiento de la atarraya junto a los pescadores, comprendiendo la seguridad alimentaria de la zona.</span>
+            <span data-lang="en">Learn how to cast a net alongside local fishermen, understanding the area's food security.</span>
+            <span data-lang="fr">Apprenez à lancer l'épervier avec les pêcheurs pour comprendre la sécurité alimentaire locale.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-dot">5</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Siembra simbólica</span><span data-lang-inline="en">Symbolic planting</span><span data-lang-inline="fr">Plantation symbolique</span></strong>
+            <span data-lang="es" class="visible">Algunas operadoras permiten sembrar plántulas de mangle para contribuir a la reforestación.</span>
+            <span data-lang="en">Some operators allow planting mangrove seedlings to contribute to reforestation.</span>
+            <span data-lang="fr">Certains opérateurs proposent de planter des jeunes pousses de mangrove pour contribuer à la reforestation.</span>
+          </div>
+        </li>
+      </ol>
+      <div class="eco-tip">
+        <strong>🌿 Eco tip</strong>
+        <span data-lang="es" class="visible">Evita tocar las raíces del manglar y no arrojes residuos al agua. Respeta las indicaciones de los guías.</span>
+        <span data-lang="en">Avoid touching the mangrove roots and do not throw waste into the water. Follow the guides' instructions.</span>
+        <span data-lang="fr">Évitez de toucher les racines de la mangrove et ne jetez pas de déchets dans l'eau. Suivez les consignes des guides.</span>
+      </div>
+      <a href="https://ecotoursboquilla.com/" target="_blank" rel="noopener" class="place-link">
+        <span data-lang="es" class="visible">Más información</span>
+        <span data-lang-inline="en">More info</span>
+        <span data-lang-inline="fr">Plus d'infos</span>
+        →
+      </a>
+      <a href="https://www.google.com/maps?q=10.4595226,-75.5042864" target="_blank" rel="noopener" class="place-link" style="margin-left:1.5rem;">
+        📍 <span data-lang="es" class="visible">Ver en Google Maps</span>
+        <span data-lang-inline="en">View on Google Maps</span>
+        <span data-lang-inline="fr">Voir sur Google Maps</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- CARD 2 -->
+  <div class="place-card">
+    <div class="place-header" onclick="toggleCard(this)">
+      <div class="place-icon">🌱</div>
+      <div class="place-meta">
+        <span class="tag">
+          <span data-lang="es" class="visible">Botánica · Senderismo</span>
+          <span data-lang-inline="en">Botany · Hiking</span>
+          <span data-lang-inline="fr">Botanique · Randonnée</span>
+        </span>
+        <h3>
+          <span data-lang="es" class="visible">Jardín Botánico Guillermo Piñeres</span>
+          <span data-lang="en">Guillermo Piñeres Botanical Garden</span>
+          <span data-lang="fr">Jardin Botanique Guillermo Piñeres</span>
+        </h3>
+        <span class="subtitle">
+          <span data-lang="es" class="visible">El pulmón del Caribe</span>
+          <span data-lang-inline="en">The Caribbean's lung</span>
+          <span data-lang-inline="fr">Le poumon de la Caraïbe</span>
+        </span>
+      </div>
+      <div class="place-toggle"><button class="toggle-btn" aria-label="Expandir">▾</button></div>
+    </div>
+    <div class="place-desc">
+      <span data-lang="es" class="visible">A 30 minutos del centro, alberga más de 300 especies de plantas del bosque seco tropical colombiano e incluye uno de los últimos bosques nativos vírgenes de la región.</span>
+      <span data-lang="en">Just 30 minutes from the city centre, it hosts more than 300 plant species from the Colombian tropical dry forest and includes one of the region's last remnants of virgin native forest.</span>
+      <span data-lang="fr">À 30 minutes du centre-ville, il abrite plus de 300 espèces végétales de la forêt sèche tropicale colombienne et comprend l'un des derniers vestiges de forêt vierge native de la région.</span>
+    </div>
+    <div class="place-body">
+      <p class="itinerary-title">
+        <span data-lang="es" class="visible">Itinerario paso a paso</span>
+        <span data-lang-inline="en">Step-by-step itinerary</span>
+        <span data-lang-inline="fr">Itinéraire étape par étape</span>
+      </p>
+      <ol class="steps">
+        <li>
+          <div class="step-dot">1</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Sendero del bosque seco</span><span data-lang-inline="en">Dry forest trail</span><span data-lang-inline="fr">Sentier de la forêt sèche</span></strong>
+            <span data-lang="es" class="visible">Caminata guiada para observar el último relicto de bosque nativo de la región.</span>
+            <span data-lang="en">Guided walk to observe the region's last remnant of native forest.</span>
+            <span data-lang="fr">Marche guidée pour observer les derniers vestiges de la forêt indigène de la région.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-dot">2</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Circuito del manantial</span><span data-lang-inline="en">Spring circuit</span><span data-lang-inline="fr">Circuit de la source</span></strong>
+            <span data-lang="es" class="visible">Visita al ojo de agua natural, vital para monos aulladores y perezosos que habitan el jardín.</span>
+            <span data-lang="en">Visit the natural spring that flows year-round, vital for howler monkeys and sloths.</span>
+            <span data-lang="fr">Visite du point d'eau naturel, vital pour les singes hurleurs et les paresseux.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-dot">3</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Colección de plantas útiles</span><span data-lang-inline="en">Useful plants collection</span><span data-lang-inline="fr">Collection de plantes utiles</span></strong>
+            <span data-lang="es" class="visible">Recorrido por la sección de plantas medicinales y ornamentales del Caribe.</span>
+            <span data-lang="en">Tour of the medicinal and ornamental Caribbean plant sections.</span>
+            <span data-lang="fr">Découverte des sections de plantes médicinales et ornementales des Caraïbes.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-dot">4</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Pícnic consciente · Zero Waste</span><span data-lang-inline="en">Conscious picnic · Zero Waste</span><span data-lang-inline="fr">Pique-nique conscient · Zéro Déchet</span></strong>
+            <span data-lang="es" class="visible">Zonas de descanso con política de basura cero. Perfecto para meditación o ilustración botánica.</span>
+            <span data-lang="en">Rest areas where Zero Waste is encouraged. Perfect for meditation or botanical illustration.</span>
+            <span data-lang="fr">Zones de repos où le zéro déchet est de rigueur. Parfait pour la méditation ou l'illustration botanique.</span>
+          </div>
+        </li>
+      </ol>
+      <div class="eco-tip">
+        <strong>🌿 Eco tip</strong>
+        <span data-lang="es" class="visible">No arranques plantas ni alteres el entorno natural. Lleva tus residuos de vuelta.</span>
+        <span data-lang="en">Do not pick plants or disturb the natural environment. Take your waste back with you.</span>
+        <span data-lang="fr">Ne cueillez pas les plantes et ne perturbez pas l'environnement naturel. Remportez vos déchets.</span>
+      </div>
+      <a href="https://donde.co/es/cartagena/tours-actividades/experiencias-tematicas/tour-al-jardin-botanico-guillermo-pineres-31221" target="_blank" rel="noopener" class="place-link">
+        <span data-lang="es" class="visible">Más información</span>
+        <span data-lang-inline="en">More info</span>
+        <span data-lang-inline="fr">Plus d'infos</span>
+        →
+      </a>
+      <a href="https://www.google.com/maps?q=10.3528437,-75.4286829" target="_blank" rel="noopener" class="place-link" style="margin-left:1.5rem;">
+        📍 <span data-lang="es" class="visible">Ver en Google Maps</span>
+        <span data-lang-inline="en">View on Google Maps</span>
+        <span data-lang-inline="fr">Voir sur Google Maps</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- CARD 3 -->
+  <div class="place-card">
+    <div class="place-header" onclick="toggleCard(this)">
+      <div class="place-icon">⛰️</div>
+      <div class="place-meta">
+        <span class="tag">
+          <span data-lang="es" class="visible">Panorámico · Avifauna</span>
+          <span data-lang-inline="en">Panoramic · Birdwatching</span>
+          <span data-lang-inline="fr">Panoramique · Ornithologie</span>
+        </span>
+        <h3>
+          <span data-lang="es" class="visible">Cerro de La Popa</span>
+          <span data-lang="en">Cerro de La Popa</span>
+          <span data-lang="fr">Cerro de La Popa</span>
+        </h3>
+        <span class="subtitle">
+          <span data-lang="es" class="visible">Vigía natural de la ciudad</span>
+          <span data-lang-inline="en">Natural lookout</span>
+          <span data-lang-inline="fr">Vigie naturelle de la ville</span>
+        </span>
+      </div>
+      <div class="place-toggle"><button class="toggle-btn" aria-label="Expandir">▾</button></div>
+    </div>
+    <div class="place-desc">
+      <span data-lang="es" class="visible">Ofrece una de las mejores vistas panorámicas de la ciudad y la posibilidad de observar vegetación local y aves rapaces que aprovechan las corrientes térmicas del cerro.</span>
+      <span data-lang="en">Offers one of the best panoramic views of the city and the chance to observe local vegetation and birds of prey using the hill's thermal currents.</span>
+      <span data-lang="fr">Offre l'une des meilleures vues panoramiques de la ville et la possibilité d'observer la végétation locale et des rapaces profitant des courants thermiques de la colline.</span>
+    </div>
+    <div class="place-body">
+      <p class="itinerary-title">
+        <span data-lang="es" class="visible">Itinerario paso a paso</span>
+        <span data-lang-inline="en">Step-by-step itinerary</span>
+        <span data-lang-inline="fr">Itinéraire étape par étape</span>
+      </p>
+      <ol class="steps">
+        <li>
+          <div class="step-dot">1</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Ascenso panorámico</span><span data-lang-inline="en">Panoramic ascent</span><span data-lang-inline="fr">Ascension panoramique</span></strong>
+            <span data-lang="es" class="visible">Se recomienda subir en vehículo autorizado para evitar senderos no demarcados, observando la transición de vegetación.</span>
+            <span data-lang="en">Go up in an authorized vehicle to avoid unmarked trails, observing the transition of hillside vegetation.</span>
+            <span data-lang="fr">Il est recommandé de monter en véhicule autorisé pour observer la transition de la végétation de montagne.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-dot">2</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Observación de avifauna</span><span data-lang-inline="en">Birdwatching</span><span data-lang-inline="fr">Observation d'oiseaux</span></strong>
+            <span data-lang="es" class="visible">Desde los patios del convento es posible avistar aves rapaces que aprovechan las corrientes térmicas.</span>
+            <span data-lang="en">From the convent courtyards, you can spot birds of prey using the hill's thermal currents.</span>
+            <span data-lang="fr">Depuis les belvédères, observation des rapaces qui profitent des courants thermiques de la colline.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-dot">3</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Interpretación del paisaje</span><span data-lang-inline="en">Landscape interpretation</span><span data-lang-inline="fr">Interprétation du paysage</span></strong>
+            <span data-lang="es" class="visible">Identificación de la ciénaga, la bahía y el Mar Caribe para entender la interconexión hídrica de la ciudad.</span>
+            <span data-lang="en">Identify the swamp, bay, and Caribbean Sea from above to understand the city's water interconnection.</span>
+            <span data-lang="fr">Identification des corps d'eau pour comprendre l'interconnexion hydrique de la ville.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-dot">4</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Visita al claustro</span><span data-lang-inline="en">Cloister visit</span><span data-lang-inline="fr">Visite du cloître</span></strong>
+            <span data-lang="es" class="visible">Apreciación de la arquitectura que se adapta al terreno rocoso.</span>
+            <span data-lang="en">Appreciation of the architecture adapted to the rocky terrain.</span>
+            <span data-lang="fr">Appréciation de l'architecture adaptée au terrain rocheux.</span>
+          </div>
+        </li>
+      </ol>
+      <div class="eco-tip">
+        <strong>🌿 Eco tip</strong>
+        <span data-lang="es" class="visible">Respeta los senderos establecidos y no dejes basura en el lugar.</span>
+        <span data-lang="en">Respect the established trails and do not leave any rubbish behind.</span>
+        <span data-lang="fr">Respectez les sentiers établis et ne laissez aucun déchet sur place.</span>
+      </div>
+      <a href="https://conectaregioncaribe.com.co/producto/tour-cerrod-de-la-popa-cartagena-colombia/" target="_blank" rel="noopener" class="place-link">
+        <span data-lang="es" class="visible">Más información</span>
+        <span data-lang-inline="en">More info</span>
+        <span data-lang-inline="fr">Plus d'infos</span>
+        →
+      </a>
+      <a href="https://www.google.com/maps?q=10.4261111,-75.5241667" target="_blank" rel="noopener" class="place-link" style="margin-left:1.5rem;">
+        📍 <span data-lang="es" class="visible">Ver en Google Maps</span>
+        <span data-lang-inline="en">View on Google Maps</span>
+        <span data-lang-inline="fr">Voir sur Google Maps</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- CARD 4 -->
+  <div class="place-card">
+    <div class="place-header" onclick="toggleCard(this)">
+      <div class="place-icon">🐠</div>
+      <div class="place-meta">
+        <span class="tag">
+          <span data-lang="es" class="visible">Marino · Snorkel</span>
+          <span data-lang-inline="en">Marine · Snorkelling</span>
+          <span data-lang-inline="fr">Marin · Snorkeling</span>
+        </span>
+        <h3>
+          <span data-lang="es" class="visible">P.N.N. Corales del Rosario y San Bernardo</span>
+          <span data-lang="en">Corales del Rosario & San Bernardo National Park</span>
+          <span data-lang="fr">P.N.N. Corales del Rosario et de San Bernardo</span>
+        </h3>
+        <span class="subtitle">
+          <span data-lang="es" class="visible">Santuario submarino</span>
+          <span data-lang-inline="en">Underwater sanctuary</span>
+          <span data-lang-inline="fr">Sanctuaire sous-marin</span>
+        </span>
+      </div>
+      <div class="place-toggle"><button class="toggle-btn" aria-label="Expandir">▾</button></div>
+    </div>
+    <div class="place-desc">
+      <span data-lang="es" class="visible">Uno de los ecosistemas marinos más importantes del Caribe colombiano. Sus aguas cristalinas albergan arrecifes de coral, peces de colores y una gran biodiversidad marina.</span>
+      <span data-lang="en">One of the most important marine ecosystems in the Colombian Caribbean. Its crystal-clear waters host coral reefs, colourful fish, and great marine biodiversity.</span>
+      <span data-lang="fr">L'un des écosystèmes marins les plus importants des Caraïbes colombiennes. Ses eaux cristallines abritent des récifs coralliens, des poissons colorés et une grande biodiversité marine.</span>
+    </div>
+    <div class="place-body">
+      <p class="itinerary-title">
+        <span data-lang="es" class="visible">Itinerario paso a paso</span>
+        <span data-lang-inline="en">Step-by-step itinerary</span>
+        <span data-lang-inline="fr">Itinéraire étape par étape</span>
+      </p>
+      <ol class="steps">
+        <li>
+          <div class="step-dot">1</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Traslado náutico responsable</span><span data-lang-inline="en">Responsible nautical transfer</span><span data-lang-inline="fr">Transfert nautique responsable</span></strong>
+            <span data-lang="es" class="visible">Salida desde el Muelle de la Bodeguita en lanchas que respetan las velocidades permitidas para no afectar cetáceos o tortugas.</span>
+            <span data-lang="en">Departure from Muelle de la Bodeguita in boats respecting speed limits to avoid disturbing cetaceans or turtles.</span>
+            <span data-lang="fr">Départ en bateaux respectant les limitations de vitesse pour ne pas perturber les cétacés ou les tortues.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-dot">2</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Snorkel de conservación</span><span data-lang-inline="en">Conservation snorkelling</span><span data-lang-inline="fr">Snorkeling de conservation</span></strong>
+            <span data-lang="es" class="visible">Inmersión en arrecifes someros guiada por instructores que explican la simbiosis entre el coral y las microalgas.</span>
+            <span data-lang="en">Immersion in shallow reefs guided by instructors who explain the symbiosis between coral and microalgae.</span>
+            <span data-lang="fr">Immersion guidée pour comprendre la symbiose entre le corail et les micro-algues.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-dot">3</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Centros de conservación de coral</span><span data-lang-inline="en">Coral conservation centres</span><span data-lang-inline="fr">Centres de conservation du corail</span></strong>
+            <span data-lang="es" class="visible">Parada opcional en proyectos de guardería de corales donde se restauran arrecifes dañados.</span>
+            <span data-lang="en">Optional stop at coral nursery projects where damaged reefs are restored.</span>
+            <span data-lang="fr">Arrêt optionnel dans des pépinières de corail où les récifs endommagés sont restaurés.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-dot">4</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Almuerzo de origen</span><span data-lang-inline="en">Origin lunch</span><span data-lang-inline="fr">Déjeuner d'origine</span></strong>
+            <span data-lang="es" class="visible">Consumo de pesca del día capturada con métodos artesanales, apoyando a las comunidades isleñas.</span>
+            <span data-lang="en">Consumption of the day's catch using artisanal methods, supporting island communities.</span>
+            <span data-lang="fr">Consommation de la pêche artisanale du jour pour soutenir les communautés insulaires.</span>
+          </div>
+        </li>
+      </ol>
+      <div class="eco-tip">
+        <strong>🌿 Eco tip</strong>
+        <span data-lang="es" class="visible">No toques los corales ni alimentes a los animales. Usa bloqueador solar biodegradable.</span>
+        <span data-lang="en">Do not touch the corals or feed the animals. Use biodegradable sunscreen.</span>
+        <span data-lang="fr">Ne touchez pas les coraux et ne nourrissez pas les animaux. Utilisez une protection solaire biodégradable.</span>
+      </div>
+      <a href="https://cartagena-tours.co/parque-nacional-natural-islas-corales-del-rosario-y-san-bernardo/" target="_blank" rel="noopener" class="place-link">
+        <span data-lang="es" class="visible">Más información</span>
+        <span data-lang-inline="en">More info</span>
+        <span data-lang-inline="fr">Plus d'infos</span>
+        →
+      </a>
+      <a href="https://www.google.com/maps?q=9.7923094,-75.843002" target="_blank" rel="noopener" class="place-link" style="margin-left:1.5rem;">
+        📍 <span data-lang="es" class="visible">Ver en Google Maps</span>
+        <span data-lang-inline="en">View on Google Maps</span>
+        <span data-lang-inline="fr">Voir sur Google Maps</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- CARD 5 -->
+  <div class="place-card">
+    <div class="place-header" onclick="toggleCard(this)">
+      <div class="place-icon">🏖️</div>
+      <div class="place-meta">
+        <span class="tag">
+          <span data-lang="es" class="visible">Playa · Consciencia</span>
+          <span data-lang-inline="en">Beach · Consciousness</span>
+          <span data-lang-inline="fr">Plage · Conscience</span>
+        </span>
+        <h3>Playa Blanca</h3>
+        <span class="subtitle">
+          <span data-lang="es" class="visible">Turismo de sol y conciencia</span>
+          <span data-lang-inline="en">Sun and consciousness tourism</span>
+          <span data-lang-inline="fr">Tourisme de soleil et conscience</span>
+        </span>
+      </div>
+      <div class="place-toggle"><button class="toggle-btn" aria-label="Expandir">▾</button></div>
+    </div>
+    <div class="place-desc">
+      <span data-lang="es" class="visible">Arena blanca y aguas turquesas en uno de los destinos más emblemáticos de Cartagena. El reto aquí es disfrutar del paraíso minimizando la huella humana.</span>
+      <span data-lang="en">White sand and turquoise waters at one of Cartagena's most iconic destinations. The challenge here is to enjoy paradise while minimising the human footprint.</span>
+      <span data-lang="fr">Sable blanc et eaux turquoise dans l'une des destinations les plus emblématiques de Cartagena. Le défi est ici de profiter du paradis en minimisant l'empreinte humaine.</span>
+    </div>
+    <div class="place-body">
+      <p class="itinerary-title">
+        <span data-lang="es" class="visible">Itinerario paso a paso</span>
+        <span data-lang-inline="en">Step-by-step itinerary</span>
+        <span data-lang-inline="fr">Itinéraire étape par étape</span>
+      </p>
+      <ol class="steps">
+        <li>
+          <div class="step-dot">1</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Caminata temprana</span><span data-lang-inline="en">Early walk</span><span data-lang-inline="fr">Promenade matinale</span></strong>
+            <span data-lang="es" class="visible">Llegar antes de las 9:00 AM para disfrutar del silencio y observar la transparencia del agua.</span>
+            <span data-lang="en">Arrive before 9:00 AM to enjoy the silence and water clarity.</span>
+            <span data-lang="fr">Arrivée avant 9h00 pour profiter du calme et de la transparence de l'eau.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-dot">2</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Senderismo por los manglares</span><span data-lang-inline="en">Mangrove hiking</span><span data-lang-inline="fr">Randonnée dans la mangrove</span></strong>
+            <span data-lang="es" class="visible">Detrás de la playa hay un sistema de lagunas para ver cangrejos y aves playeras.</span>
+            <span data-lang="en">Explore the lagoon system behind the beach to see crabs and coastal birds.</span>
+            <span data-lang="fr">Exploration du système lagunaire situé derrière la plage pour observer les crabes et les oiseaux.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-dot">3</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Baño de mar responsable</span><span data-lang-inline="en">Responsible swimming</span><span data-lang-inline="fr">Baignade responsable</span></strong>
+            <span data-lang="es" class="visible">Uso exclusivo de bloqueadores solares biodegradables que no dañen el ecosistema marino.</span>
+            <span data-lang="en">Use only biodegradable sunscreen that does not harm the marine ecosystem.</span>
+            <span data-lang="fr">Utilisation exclusive de protections solaires biodégradables qui ne nuisent pas à l'écosystème marin.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-dot">4</div>
+          <div class="step-content">
+            <strong><span data-lang="es" class="visible">Jornada de "Plasti-pesca"</span><span data-lang-inline="en">"Plastic-Fishing" session</span><span data-lang-inline="fr">Collecte de micro-plastiques</span></strong>
+            <span data-lang="es" class="visible">Antes de partir, dedica 10 minutos a recoger microplásticos en la orilla. Una actividad educativa de alto impacto.</span>
+            <span data-lang="en">Before leaving, spend 10 minutes collecting microplastics on the shore — a high-impact educational activity.</span>
+            <span data-lang="fr">Avant de partir, dédier 10 minutes au nettoyage du rivage — une activité éducative essentielle.</span>
+          </div>
+        </li>
+      </ol>
+      <div class="eco-tip">
+        <strong>🌿 Eco tip</strong>
+        <span data-lang="es" class="visible">Evita contaminar la playa y recoge siempre tus desechos. Deja el lugar mejor de como lo encontraste.</span>
+        <span data-lang="en">Avoid polluting the beach and always collect your waste. Leave the place better than you found it.</span>
+        <span data-lang="fr">Évitez de polluer la plage et ramassez toujours vos déchets. Laissez l'endroit dans un meilleur état que vous ne l'avez trouvé.</span>
+      </div>
+      <a href="https://cartagena-tours.co/playa-blanca-mas-ecorrido-por-el-manglar/" target="_blank" rel="noopener" class="place-link">
+        <span data-lang="es" class="visible">Más información</span>
+        <span data-lang-inline="en">More info</span>
+        <span data-lang-inline="fr">Plus d'infos</span>
+        →
+      </a>
+      <a href="https://www.google.com/maps?q=10.2173264,-75.6133453" target="_blank" rel="noopener" class="place-link" style="margin-left:1.5rem;">
+        📍 <span data-lang="es" class="visible">Ver en Google Maps</span>
+        <span data-lang-inline="en">View on Google Maps</span>
+        <span data-lang-inline="fr">Voir sur Google Maps</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<svg class="wave wave-down" viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#0D2B2B"/>
+</svg>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer-section">
+  <h3>
+    <span data-lang="es" class="visible">Viaja <span class="footer-teal">con conciencia</span></span>
+    <span data-lang="en">Travel <span class="footer-teal">with awareness</span></span>
+    <span data-lang="fr">Voyagez <span class="footer-teal">avec conscience</span></span>
+  </h3>
+  <p>
+    <span data-lang="es" class="visible">Cada decisión que tomas como viajero tiene un impacto. Cartagena y sus ecosistemas te lo agradecerán.</span>
+    <span data-lang="en">Every decision you make as a traveller has an impact. Cartagena and its ecosystems will thank you.</span>
+    <span data-lang="fr">Chaque décision que vous prenez en tant que voyageur a un impact. Cartagena et ses écosystèmes vous en remercieront.</span>
+  </p>
+</footer>
+
+<script>
+  // ── LANGUAGE SYSTEM ──
+  let currentLang = 'es';
+
+  function setLang(lang) {
+    currentLang = lang;
+
+    // Block elements
+    document.querySelectorAll('[data-lang]').forEach(el => {
+      el.classList.toggle('visible', el.getAttribute('data-lang') === lang);
+    });
+
+    // Inline elements
+    document.querySelectorAll('[data-lang-inline]').forEach(el => {
+      el.classList.toggle('visible', el.getAttribute('data-lang-inline') === lang);
+    });
+
+    // Update buttons
+    document.querySelectorAll('.lang-bar button').forEach(btn => {
+      btn.classList.toggle('active', btn.textContent.trim().toLowerCase() === lang);
+    });
+
+    document.documentElement.lang = lang;
+  }
+
+  // ── CARD TOGGLE ──
+  function toggleCard(header) {
+    const body = header.nextElementSibling.nextElementSibling;
+    const btn  = header.querySelector('.toggle-btn');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    btn.classList.toggle('open', !isOpen);
+  }
+
+  // Init
+  setLang('es');
+</script>
+</body>
+</html>
